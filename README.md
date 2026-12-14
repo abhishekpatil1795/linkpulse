@@ -53,6 +53,28 @@ After installing the local Python dependencies, run this from the repository roo
 python -m pytest -q
 ```
 
+## Configuration
+
+Set environment variables before starting the API. Restart the server after
+changing them because the application reads them at import time.
+
+| Variable | Default or setup | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | `sqlite:///./linkpulse.db` | SQLAlchemy connection URL |
+| `BASE_URL` | Derived from the request | Public origin for short links and QR codes |
+| `SECRET_KEY` | Set a private random value outside local development | Signs JWTs |
+| `TOKEN_MINUTES` | `60` | Token lifetime in minutes |
+| `RATE_LIMIT_PER_MIN` | `30` | Per-user link creation limit within one server process |
+
+If QR codes point to an internal hostname behind a reverse proxy, set
+`BASE_URL` to the external origin, for example `https://links.example.org`.
+Check a newly created link's `short_url` before distributing QR codes.
+
+## API guides
+
+- [Create a guest link and verify a redirect with curl](docs/api.md)
+- [Interpret click totals and daily statistics](docs/analytics.md)
+
 ## Design decisions
 - Random codes from `secrets` (62^7 ≈ 3.5 trillion), with retry on unique-constraint collision
 - Indexes on `links.code` (hot redirect path) and `clicks.link_id` (analytics)
