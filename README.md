@@ -15,11 +15,42 @@ URL shortener with per-link click analytics. Built with FastAPI, SQLAlchemy 2.0,
 - 9 automated tests, run on every push via GitHub Actions
 
 ## Run
+
+Choose one setup from the repository root.
+
+### Docker Compose
+
 ```bash
-docker compose up --build        # API on http://localhost:8000, docs at /docs
-# or locally with SQLite:
-pip install -r requirements.txt && uvicorn app.main:app --reload
-pytest -q
+docker compose up --build
+```
+
+### Local Python
+
+With `DATABASE_URL` unset, LinkPulse uses SQLite in `./linkpulse.db`.
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
+```
+
+### Check the server
+
+Leave the server running and open [LinkPulse](http://localhost:8000/) or the
+[interactive API docs](http://localhost:8000/docs). To check the API from a
+second terminal, run the following command.
+
+```bash
+curl -fsS http://localhost:8000/health
+```
+
+A healthy server returns `{"status":"ok"}`.
+
+## Run tests
+
+After installing the local Python dependencies, run this from the repository root.
+
+```bash
+python -m pytest -q
 ```
 
 ## Design decisions
